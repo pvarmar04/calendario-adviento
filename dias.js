@@ -4,5 +4,9 @@
 //   imagen: "fotos/1.jpg"   (jpg, png, webp)
 //   audio:  "audios/1.m4a"  (mp3 o m4a, como las notas de voz del móvil)
 const DIAS = {
-  1: { texto: "Primer día de diciembre. Te quiero ❤️", imagen: "", audio: "" },
+  1: {
+    texto: "Se me ocurrío esta idea como detallito para hacerte y pues aquí estamos. Todos los días podrás entrar y mirar lo que te tengo preparado cada día (y no puedes hacer trampa, tengo los días preparados en el ordenador para que se suban a las 23:59 del día antes y no puestos ya :) )\n\nDicho esto, ojalá lo disfrutes y que mejor forma de empezar que la primera foto que tenemos juntos. Es la primera que me enviaste",
+    imagen: "fotos/dia1.jpg",
+    audio: "",
+  },
 };
