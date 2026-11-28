@@ -320,12 +320,17 @@
     audio.hidden = !dia.audio;
     if (dia.audio) audio.src = dia.audio;
     modal.showModal();
+    modal.scrollTop = 0; // showModal enfoca "Cerrar" y baja hasta él; la carta se lee desde arriba
     if (!abiertas.includes(d)) {
       abiertas.push(d);
       localStorage.setItem("abiertas", JSON.stringify(abiertas));
       b.classList.add("abierta");
     }
   }
+
+  // ?abrir=N abre el día N al cargar (solo si ya está desbloqueado), para revisar el popup con capturas.
+  const abrirN = Number(new URLSearchParams(location.search).get("abrir"));
+  if (abrirN >= 1 && abrirN <= hoy && abrirN <= 24) document.querySelectorAll(".puerta")[abrirN - 1].click();
 
   // Que el audio no siga sonando al cerrar la carta.
   document.getElementById("modal").addEventListener("close", () => document.getElementById("audio").pause());
