@@ -9,4 +9,9 @@ const DIAS = {
     imagen: "fotos/dia1.jpg",
     audio: "",
   },
+  2: {
+    texto: "A ver si identificas esto:\n\n\"Estoy algo muerto pero antes de dormir pues quería decirlo. Me has hecho muy feliz, de verdad. Digamos que Enrique y Noe hicieron que esta opción, la de conocernos mejor, se viese muy lejos. Te lo dije, soy muy cabezón y por mucho que me dijesen ellos necesitaba oírlo de ti, por eso (entre más cosas como estar 1 semana entera comiéndome demasiado la cabeza) iba tan nervioso. En serio, me lo imaginé varias veces pero pensaba q era muy improbable y lo dejaba de lado. Bueno, pues acabó siendo lo contrario a lo que pensaba. En serio no sabes lo feliz q me he puesto y estoy como un niño chico ahora mismo. De verdad me hace mucha ilusión y ya solo creo q me falta decirte que gracias por arriesgarte conmigo y q ya estoy esperando al finde q viene para volverte a ver\"\n\nEl mensaje que te mandé el día del cumple de borracho, antes de irme a dormir, después del \"quiero arriesgarme\". Ya que estaba poniéndote primeras cosas, esto lo vi bonito para ponerlo ahora.",
+    imagen: "",
+    audio: "",
+  },
 };
