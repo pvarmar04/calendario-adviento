@@ -15,4 +15,9 @@ const DIAS = {
     imagen: "",
     audio: "",
   },
+  3: {
+    texto: "Siguiendo la línea de tiempo, otra cosa así que me gusta recordar es mi cumple. Cuando quedamos también para comer en el King Sushi y llegaste tarde... Te lo dije y es verdad, estaba molesto y comiéndome un poco la cabeza, pero fue verte llegar con esa carita de tristeza y tu madre decirme que lo pasaste mal ya que llegaste tarde por su culpa, y todo lo molesto se transformó en ternura. La verdad que ese finde me encantó, y creo que por obvias razones (nuestro primer beso).",
+    imagen: "fotos/Dia3.jpeg",
+    audio: "",
+  },
 };
