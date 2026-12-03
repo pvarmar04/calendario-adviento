@@ -220,6 +220,7 @@
   dialog p { font-size: 1.3rem; line-height: 1.5; white-space: pre-line; margin: 0; }
   dialog img { max-width: 100%; border-radius: 8px; margin-top: 16px; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
   dialog audio { width: 100%; margin-top: 16px; }
+  dialog iframe { display: block; width: 100%; border: 0; border-radius: 12px; margin-top: 16px; }
   dialog button {
     margin-top: 22px; padding: 10px 28px;
     border: none; border-radius: 999px;
@@ -247,6 +248,7 @@
   <p id="texto"></p>
   <img id="imagen" alt="" hidden>
   <audio id="audio" controls hidden></audio>
+  <div id="musica"></div>
   <form method="dialog"><button>Cerrar</button></form>
 </dialog>
 
@@ -319,6 +321,7 @@
     const audio = document.getElementById("audio");
     audio.hidden = !dia.audio;
     if (dia.audio) audio.src = dia.audio;
+    document.getElementById("musica").innerHTML = dia.musica ? incrustar(dia.musica) : "";
     modal.showModal();
     modal.scrollTop = 0; // showModal enfoca "Cerrar" y baja hasta él; la carta se lee desde arriba
     if (!abiertas.includes(d)) {
@@ -333,7 +336,22 @@
   if (abrirN >= 1 && abrirN <= hoy && abrirN <= 24) document.querySelectorAll(".puerta")[abrirN - 1].click();
 
   // Que el audio no siga sonando al cerrar la carta.
-  document.getElementById("modal").addEventListener("close", () => document.getElementById("audio").pause());
+  document.getElementById("modal").addEventListener("close", () => {
+    document.getElementById("audio").pause();
+    document.getElementById("musica").innerHTML = ""; // quitar el iframe para la música de Spotify/YouTube
+  });
+
+  // Enlace de Spotify o YouTube -> reproductor incrustado. Solo se usa el ID extraído, nunca la URL tal cual.
+  function incrustar(url) {
+    let m = url.match(/open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist|episode)\/(\w+)/);
+    if (m) return `<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}" height="${m[1] === "track" ? 152 : 352}"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+    if (m) return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" style="aspect-ratio: 16 / 9"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    console.warn("Enlace de música no reconocido:", url);
+    return "";
+  }
 
   // Cuenta atrás hasta la próxima medianoche (o hasta el 1 de diciembre).
   if (hoy < 24) {
