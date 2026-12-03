@@ -20,4 +20,10 @@ const DIAS = {
     imagen: "fotos/Dia3.jpeg",
     audio: "",
   },
+  4: {
+    texto: "Y bueno, para recordar, ¿por qué no recordar Sevilla? Hablaré más extenso en otro día, pero por ahora, ¿por qué no recordar ese bus en el que nos pusimos a cantar varias canciones mientras terminábamos de llegar?",
+    imagen: "",
+    audio: "",
+    musica: "https://youtu.be/aBSkvI0CkgU", // Milo J - Rara Vez (Prod. Taiu), canal TaiuVEVO
+  },
 };
