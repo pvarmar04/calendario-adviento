@@ -220,6 +220,7 @@
   dialog p { font-size: 1.3rem; line-height: 1.5; white-space: pre-line; margin: 0; }
   dialog img { max-width: 100%; border-radius: 8px; margin-top: 16px; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
   dialog audio { width: 100%; margin-top: 16px; }
+  dialog a { color: var(--vino); font-weight: 700; }
   dialog iframe { display: block; width: 100%; border: 0; border-radius: 12px; margin-top: 16px; }
   dialog button {
     margin-top: 22px; padding: 10px 28px;
@@ -347,7 +348,11 @@
     if (m) return `<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}" height="${m[1] === "track" ? 152 : 352}"
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
     m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+    // YouTube exige saber desde qué web se incrusta (error 153 si no). Abierto como archivo (file://) no hay web: enlace.
+    if (m && location.protocol === "file:")
+      return `<p><a href="https://www.youtube.com/watch?v=${m[1]}" target="_blank" rel="noopener">▶ Escuchar en YouTube</a></p>`;
     if (m) return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" style="aspect-ratio: 16 / 9"
+      referrerpolicy="strict-origin-when-cross-origin"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     console.warn("Enlace de música no reconocido:", url);
     return "";
