@@ -37,4 +37,27 @@ const DIAS = {
     enlace: "https://drive.google.com/drive/folders/1uO2wVdX2qZJ86DoDqwTYrAl4ZO8q-onx?usp=sharing",
     enlaceTexto: "📁 Nuestras fotos",
   },
+  7: {
+    texto: "Estoy preparándote algo bastante guay, pero aún no está listo, vas a tener que esperar. Hoy estuve algo más creativo.\n\n" +
+      "Nuestra primera navidad juntos está por llegar.\n" +
+      "Una de las fechas con más felicidad\n" +
+      "Ilusiones vuelan con libertad\n" +
+      "En todas las casas se ven brotar\n\n" +
+      "Para nosotros solo acaba de empezar\n" +
+      "Esta la primera de muchas será\n" +
+      "Para muchos años te tendrás que mentalizar\n" +
+      "Pues de tu lado no me voy a separar\n\n" +
+      "Al ser la primera quiero que sea especial\n" +
+      "Eso no significa que las demás no lo serán\n" +
+      "Esta solo moldeará\n" +
+      "Cómo tendrán que ser las demás\n\n" +
+      "Por eso mi amor aquí va mi propuesta\n" +
+      "Buscar cada navidad alguna forma nueva\n" +
+      "De mostrar cómo mi corazón por ti se acelera\n" +
+      "Ya sea en forma de calendarios, fotos o poemas\n\n" +
+      "Así que prepárate, que esto no ha hecho más que empezar,\n" +
+      "Muchas navidades juntos nos quedan por celebrar.\n" +
+      "Y en cada una de ellas te lo voy a recordar:\n" +
+      "Que eres mi sol, y a tu lado es donde quiero estar.",
+  },
 };
