@@ -4,6 +4,7 @@
 //   imagen: "fotos/1.jpg"   (jpg, png, webp)
 //   audio:  "audios/1.m4a"  (mp3 o m4a, como las notas de voz del móvil)
 //   musica: "https://open.spotify.com/track/..." o "https://youtu.be/..." (enlace de compartir)
+//   enlace: "https://..." + enlaceTexto: "Texto del botón" (se muestra como botón con enlace)
 const DIAS = {
   1: {
     texto: "Se me ocurrió esta idea como detallito para hacerte y pues aquí estamos. Todos los días podrás entrar y mirar lo que te tengo preparado cada día (y no puedes hacer trampa, tengo los días preparados en el ordenador para que se suban a las 23:59 del día antes y no puestos ya :) )\n\nDicho esto, ojalá lo disfrutes y qué mejor forma de empezar que con la primera foto que tenemos juntos. Es la primera que me enviaste.",
@@ -30,5 +31,10 @@ const DIAS = {
     texto: "Me he saltado varios días importantes, me da a mí, y sí que me gustaría hablarlos. Como el cumpleaños del borracho. Dios mío, qué semana, pero para los dos, ¿eh? Recuerdo que me dijiste que tú también estuviste comiéndote un poquito la cabeza, como yo. Y a los dos nos sorprendió que el otro nos respondiese tan tranquilo en WhatsApp JAJAJAJAJA, si hasta en eso ya nos parecíamos. Hicimos bien en hablarlo en persona.\n\nRecuerdo cómo Jose me invitó a su cumpleaños el día de antes y yo acepté con tal de distraerme y relajarme antes de hablar contigo. Claudia estuvo vigilándome y me prohibió coger más cervezas 2 horas antes de verte. Y bueno, el verte y evitar el tema nos lo sabemos. También cómo te reíste de mí por decirte que eres la chica de mis sueños y demás. Pero la verdad, me gustó. No sé por qué pensé que iba a ser incómodo, y resultó ser todo lo contrario. Riendo los dos y hablando el tema, nada más. Cuando fuimos los dos al cumple del borracho y estaba muy pegado a ti. Recuerdo que hasta pensé en pedirte perdón, pero te metiste al baño a hablar con Noe. Ese \"Pablo, we have to talk\"... Incluso cuando lo dijiste en inglés para que no sonase tan serio me cagué. Fuimos a las escaleras, y ahí me diste, creo yo, una de las mayores alegrías (después de decirme que sí a salir conmigo): el querer arriesgarte conmigo. Siempre que recuerdo ese día, automáticamente se me dibuja una sonrisa sin darme cuenta. Incluso escribiendo esto me ha pasado, así que imagínate.\n\nSe me ha quedado largo. Te pondría una foto o algo, pero no tengo nada así de ese día. El audio que le mandé a Javier se borró cuando le bloqueé. El día de mañana espero que lo compense.\n\nPero recuerda: eres mi sol, la persona que deslumbra con su propio brillo, y también el amor de mi vida y la chica de mis sueños.",
     imagen: "",
     audio: "",
+  },
+  6: {
+    texto: "Este día no va a ser un gran texto. El día anterior no puse nada de fotos y dije que a ver si este lo compensaba. Se me ha ocurrido buscar alguna forma de tener los dos nuestras fotos en algún lado juntos. Mientras busco alguna forma en la que se vea guay, he creado una carpeta en Drive para tener nuestras fotos.",
+    enlace: "https://drive.google.com/drive/folders/1uO2wVdX2qZJ86DoDqwTYrAl4ZO8q-onx?usp=sharing",
+    enlaceTexto: "📁 Nuestras fotos",
   },
 };
