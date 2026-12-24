@@ -1,0 +1,36 @@
+name: Retirar la web el 1 de enero
+on:
+  schedule:
+    - cron: "0 23 31 12 *" # 00:00 del 1 de enero en España (UTC+1)
+    - cron: "0 6 1 1 *" # segundo intento, por si GitHub se salta el primero
+  workflow_dispatch: # a mano: fuera de fecha solo simula
+permissions:
+  contents: write
+  pages: write
+jobs:
+  retirar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: web
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git rm -rq --ignore-unmatch dias.js fotos audios
+          # Queda una página mínima: sin ningún archivo el despliegue podría fallar y seguir viéndose la anterior.
+          echo '<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Fin</title><p>Esta página ya no está disponible.</p></html>' > index.html
+          git add index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -qm "Retirar el calendario"
+          git show --stat --oneline HEAD
+          hoy=$(TZ=Europe/Madrid date +%F)
+          if [ "$hoy" != "2027-01-01" ]; then
+            echo "Hoy es $hoy: simulacro, no se borra nada."
+            git push --dry-run origin HEAD:web
+            exit 0
+          fi
+          git push origin HEAD:web
+          # Los push hechos con el token de Actions no siempre despliegan Pages: se pide a mano.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
