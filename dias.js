@@ -60,4 +60,9 @@ const DIAS = {
       "Y en cada una de ellas te lo voy a recordar:\n" +
       "Que eres mi sol, y a tu lado es donde quiero estar.",
   },
+  24: {
+    texto: "Te dije en un día que estaba preparando algo grandecillo, verdad? Entra a esa página, escribe tu correo que te dije por whatsapp y pon el código que te llegue. Solo falta que lo rellenemos tu y yo. Te amo",
+    enlace: "https://nuestra-galeria.pages.dev",
+    enlaceTexto: "📸 Nuestra galería",
+  },
 };
